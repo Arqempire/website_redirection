@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f4f4;
+        }
+        header {
+            background: #28a745;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        nav {
+            background: #222;
+            padding: 10px;
+        }
+        nav a {
+            color: #ddd;
+            margin-right: 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover {
+            color: #fff;
+        }
+        .container {
+            padding: 20px;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+        .logout {
+            background: red;
+            padding: 8px 12px;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+        .logout:hover {
+            background: #c82333;
+        }
+    </style>
+
+</head>
+<body>
+
+<header>
+    <h2>Teacher Dashboard</h2>
+</header>
+
+<nav>
+    <a href="teacher.html">Home</a>
+    <a href="#">Notice Board</a>
+    <a href="#">Students List</a>
+    <a href="#">Profile</a>
+</nav>
+
+<div class="container">
+    <div class="box">
+        <h3>Welcome, Teacher!</h3>
+        <p>Access your profile here.</p>
+    </div>
+
+    <button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<script>
+    window.addEventListener('DOMContentLoaded', function() {
+        const role = sessionStorage.getItem('role');
+        if (!role || role !== 'teacher') {
+            window.location.href = 'index.html';
+        }
+    });
+
+    function logout() {
+        sessionStorage.clear();
+        window.location.href = 'index.html';
+    }
+</script>
+
+</body>
+</html>
